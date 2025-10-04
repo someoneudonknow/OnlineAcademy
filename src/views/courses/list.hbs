@@ -1,0 +1,149 @@
+<div class="container my-5">
+  <!-- Search and Filter Section -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <form action="/courses" method="GET" class="d-flex">
+        <input type="text" class="form-control me-2" name="search" placeholder="Tìm kiếm khóa học..." value="{{currentSearch}}">
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+    </div>
+    <div class="col-md-4">
+      <form action="/courses" method="GET" class="d-flex">
+        <input type="hidden" name="search" value="{{currentSearch}}">
+        <input type="hidden" name="category" value="{{currentCategory}}">
+        <select name="sort" class="form-select me-2" onchange="this.form.submit()">
+          <option value="newest" {{#if (eq currentSort "newest")}}selected{{/if}}>Mới nhất</option>
+          <option value="popular" {{#if (eq currentSort "popular")}}selected{{/if}}>Phổ biến</option>
+          <option value="rating" {{#if (eq currentSort "rating")}}selected{{/if}}>Đánh giá cao</option>
+          <option value="price-low" {{#if (eq currentSort "price-low")}}selected{{/if}}>Giá thấp đến cao</option>
+          <option value="price-high" {{#if (eq currentSort "price-high")}}selected{{/if}}>Giá cao đến thấp</option>
+        </select>
+      </form>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar with Categories -->
+    <div class="col-md-3">
+      <div class="card">
+        <div class="card-header">
+          <h5>Danh mục</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <a href="/courses" class="text-decoration-none {{#unless currentCategory}}fw-bold{{/unless}}">
+                Tất cả khóa học
+              </a>
+            </li>
+            {{#each categories}}
+            <li class="mb-2">
+              <a href="/courses?category={{id}}" class="text-decoration-none {{#if (eq id ../currentCategory)}}fw-bold{{/if}}">
+                {{name}}
+              </a>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course List -->
+    <div class="col-md-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>{{totalCourses}} khóa học</h4>
+        {{#if currentSearch}}
+          <span class="text-muted">Kết quả tìm kiếm cho: "{{currentSearch}}"</span>
+        {{/if}}
+      </div>
+
+      {{#if courses.length}}
+        <div class="row">
+          {{#each courses}}
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 course-card">
+              <img src="{{thumbnail}}" class="card-img-top" alt="{{title}}" style="height: 200px; object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{title}}</h5>
+                <p class="card-text text-muted small">{{category.name}}</p>
+                <p class="card-text">{{shortDescription}}</p>
+                <div class="mt-auto">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="rating">
+                      <i class="fas fa-star text-warning"></i>
+                      <span class="ms-1">{{averageRating}}</span>
+                      <span class="text-muted small">({{totalRatings}} đánh giá)</span>
+                    </div>
+                    {{#if isBestSeller}}
+                      <span class="badge bg-warning">Best Seller</span>
+                    {{/if}}
+                    {{#if isFeatured}}
+                      <span class="badge bg-success">Nổi bật</span>
+                    {{/if}}
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center">
+                    {{#if discountPrice}}
+                      <div>
+                        <span class="text-decoration-line-through text-muted">{{formatPrice price}}</span>
+                        <span class="fw-bold text-danger ms-2">{{formatPrice discountPrice}}</span>
+                      </div>
+                    {{else}}
+                      <span class="fw-bold text-primary">{{formatPrice price}}</span>
+                    {{/if}}
+                    <a href="/courses/{{id}}" class="btn btn-primary btn-sm">Xem chi tiết</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+
+        <!-- Pagination -->
+        {{#if (gt totalPages 1)}}
+        <nav aria-label="Course pagination">
+          <ul class="pagination justify-content-center">
+            {{#if (gt currentPage 1)}}
+              <li class="page-item">
+                <a class="page-link" href="?page={{subtract currentPage 1}}&category={{currentCategory}}&search={{currentSearch}}&sort={{currentSort}}">Trước</a>
+              </li>
+            {{/if}}
+            
+            {{#each (range 1 totalPages)}}
+              <li class="page-item {{#if (eq this ../currentPage)}}active{{/if}}">
+                <a class="page-link" href="?page={{this}}&category={{../currentCategory}}&search={{../currentSearch}}&sort={{../currentSort}}">{{this}}</a>
+              </li>
+            {{/each}}
+            
+            {{#if (lt currentPage totalPages)}}
+              <li class="page-item">
+                <a class="page-link" href="?page={{add currentPage 1}}&category={{currentCategory}}&search={{currentSearch}}&sort={{currentSort}}">Sau</a>
+              </li>
+            {{/if}}
+          </ul>
+        </nav>
+        {{/if}}
+      {{else}}
+        <div class="text-center py-5">
+          <i class="fas fa-search fa-3x text-muted mb-3"></i>
+          <h4>Không tìm thấy khóa học</h4>
+          <p class="text-muted">Hãy thử tìm kiếm với từ khóa khác hoặc chọn danh mục khác</p>
+          <a href="/courses" class="btn btn-primary">Xem tất cả khóa học</a>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+</div>
+
+<style>
+.course-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+</style>

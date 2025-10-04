@@ -1,0 +1,328 @@
+<!-- Hero Section with Carousel -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button
+      type="button"
+      data-bs-target="#heroCarousel"
+      data-bs-slide-to="0"
+      class="active"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#heroCarousel"
+      data-bs-slide-to="1"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#heroCarousel"
+      data-bs-slide-to="2"
+    ></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <div
+        class="hero-slide bg-primary text-white d-flex align-items-center"
+        style="height: 400px;"
+      >
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4 fw-bold">Học lập trình từ cơ bản đến nâng cao</h1>
+              <p class="lead">Khám phá thế giới lập trình với các khóa học chất
+                lượng cao từ các chuyên gia hàng đầu</p>
+              <a href="/courses" class="btn btn-light btn-lg">Khám phá ngay</a>
+            </div>
+            <div class="col-lg-6 text-center">
+              <i class="fas fa-code fa-10x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div
+        class="hero-slide bg-success text-white d-flex align-items-center"
+        style="height: 400px;"
+      >
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4 fw-bold">Thiết kế UI/UX chuyên nghiệp</h1>
+              <p class="lead">Học cách tạo ra những sản phẩm digital đẹp mắt và
+                thân thiện với người dùng</p>
+              <a href="/courses?category=3" class="btn btn-light btn-lg">Bắt đầu
+                học</a>
+            </div>
+            <div class="col-lg-6 text-center">
+              <i class="fas fa-palette fa-10x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div
+        class="hero-slide bg-warning text-dark d-flex align-items-center"
+        style="height: 400px;"
+      >
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4 fw-bold">Khoa học dữ liệu và AI</h1>
+              <p class="lead">Khám phá sức mạnh của dữ liệu và trí tuệ nhân tạo
+                trong thời đại số</p>
+              <a href="/courses?category=4" class="btn btn-dark btn-lg">Tìm hiểu
+                thêm</a>
+            </div>
+            <div class="col-lg-6 text-center">
+              <i class="fas fa-brain fa-10x opacity-50"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#heroCarousel"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button
+    class="carousel-control-next"
+    type="button"
+    data-bs-target="#heroCarousel"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<div class="container my-5">
+  <!-- Featured Courses -->
+  {{#if featuredCourses.length}}
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Khóa học nổi bật</h2>
+        <a href="/courses?featured=true" class="btn btn-outline-primary">Xem tất
+          cả</a>
+      </div>
+      <div class="row">
+        {{#each featuredCourses}}
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 course-card">
+              <img
+                src="{{thumbnail}}"
+                class="card-img-top"
+                alt="{{title}}"
+                style="height: 200px; object-fit: cover;"
+              />
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{title}}</h5>
+                <p class="card-text text-muted small">{{category.name}}</p>
+                <p class="card-text">{{shortDescription}}</p>
+                <div class="mt-auto">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-2"
+                  >
+                    <div class="rating">
+                      <i class="fas fa-star text-warning"></i>
+                      <span class="ms-1">{{averageRating}}</span>
+                      <span class="text-muted small">({{totalRatings}}
+                        đánh giá)</span>
+                    </div>
+                    <span class="badge bg-success">Nổi bật</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    {{#if discountPrice}}
+                      <div>
+                        <span
+                          class="text-decoration-line-through text-muted"
+                        >{{formatPrice price}}</span>
+                        <span class="fw-bold text-danger ms-2">{{formatPrice
+                            discountPrice
+                          }}</span>
+                      </div>
+                    {{else}}
+                      <span class="fw-bold text-primary">{{formatPrice
+                          price
+                        }}</span>
+                    {{/if}}
+                    <a href="/courses/{{id}}" class="btn btn-primary btn-sm">Xem
+                      chi tiết</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
+
+  <!-- Most Viewed Courses -->
+  {{#if mostViewedCourses.length}}
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Khóa học được xem nhiều nhất</h2>
+        <a href="/courses?sort=popular" class="btn btn-outline-primary">Xem tất
+          cả</a>
+      </div>
+      <div class="row">
+        {{#each mostViewedCourses}}
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 course-card">
+              <img
+                src="{{thumbnail}}"
+                class="card-img-top"
+                alt="{{title}}"
+                style="height: 200px; object-fit: cover;"
+              />
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{title}}</h5>
+                <p class="card-text text-muted small">{{category.name}}</p>
+                <p class="card-text">{{shortDescription}}</p>
+                <div class="mt-auto">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-2"
+                  >
+                    <div class="rating">
+                      <i class="fas fa-star text-warning"></i>
+                      <span class="ms-1">{{averageRating}}</span>
+                      <span class="text-muted small">({{totalRatings}}
+                        đánh giá)</span>
+                    </div>
+                    <span class="badge bg-info">{{viewCount}} lượt xem</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    {{#if discountPrice}}
+                      <div>
+                        <span
+                          class="text-decoration-line-through text-muted"
+                        >{{formatPrice price}}</span>
+                        <span class="fw-bold text-danger ms-2">{{formatPrice
+                            discountPrice
+                          }}</span>
+                      </div>
+                    {{else}}
+                      <span class="fw-bold text-primary">{{formatPrice
+                          price
+                        }}</span>
+                    {{/if}}
+                    <a href="/courses/{{id}}" class="btn btn-primary btn-sm">Xem
+                      chi tiết</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
+
+  <!-- Newest Courses -->
+  {{#if newestCourses.length}}
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Khóa học mới nhất</h2>
+        <a href="/courses?sort=newest" class="btn btn-outline-primary">Xem tất
+          cả</a>
+      </div>
+      <div class="row">
+        {{#each newestCourses}}
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 course-card">
+              <img
+                src="{{thumbnail}}"
+                class="card-img-top"
+                alt="{{title}}"
+                style="height: 200px; object-fit: cover;"
+              />
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{title}}</h5>
+                <p class="card-text text-muted small">{{category.name}}</p>
+                <p class="card-text">{{shortDescription}}</p>
+                <div class="mt-auto">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-2"
+                  >
+                    <div class="rating">
+                      <i class="fas fa-star text-warning"></i>
+                      <span class="ms-1">{{averageRating}}</span>
+                      <span class="text-muted small">({{totalRatings}}
+                        đánh giá)</span>
+                    </div>
+                    <span class="badge bg-success">Mới</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    {{#if discountPrice}}
+                      <div>
+                        <span
+                          class="text-decoration-line-through text-muted"
+                        >{{formatPrice price}}</span>
+                        <span class="fw-bold text-danger ms-2">{{formatPrice
+                            discountPrice
+                          }}</span>
+                      </div>
+                    {{else}}
+                      <span class="fw-bold text-primary">{{formatPrice
+                          price
+                        }}</span>
+                    {{/if}}
+                    <a href="/courses/{{id}}" class="btn btn-primary btn-sm">Xem
+                      chi tiết</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
+
+  <!-- Popular Categories -->
+  {{#if popularCategories.length}}
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Lĩnh vực phổ biến</h2>
+        <a href="/courses" class="btn btn-outline-primary">Xem tất cả</a>
+      </div>
+      <div class="row">
+        {{#each popularCategories}}
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 category-card">
+              <div class="card-body text-center">
+                <i class="fas fa-code fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">{{name}}</h5>
+                <p class="card-text text-muted">{{description}}</p>
+                <a
+                  href="/courses?category={{id}}"
+                  class="btn btn-outline-primary"
+                >Khám phá</a>
+              </div>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </section>
+  {{/if}}
+</div>
+
+<style>
+  .course-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .course-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px
+  rgba(0,0,0,0.15); } .category-card { transition: transform 0.3s ease,
+  box-shadow 0.3s ease; } .category-card:hover { transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15); } .hero-slide { background:
+  linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-primary-dark) 100%); }
+</style>

@@ -1,0 +1,105 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container">
+    <a href="/" class="navbar-brand d-flex align-items-center">
+      <img
+        src="/images/logo.png"
+        alt="Logo"
+        width="30"
+        height="24"
+        class="d-inline-block align-text-top me-2"
+      />
+      Online Academy
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Trang chủ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/courses">Khóa học</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            Danh mục
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/courses?category=1">Lập trình
+                Web</a></li>
+            <li><a class="dropdown-item" href="/courses?category=2">Lập trình
+                Mobile</a></li>
+            <li><a class="dropdown-item" href="/courses?category=3">Thiết kế
+                UI/UX</a></li>
+            <li><a class="dropdown-item" href="/courses?category=4">Khoa học dữ
+                liệu</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+        {{#if user}}
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+            >
+              <i class="fas fa-user me-1"></i>
+              {{user.firstName}}
+              {{user.lastName}}
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/auth/profile">Thông tin cá
+                  nhân</a></li>
+              {{#if (eq user.role "student")}}
+                <li><a class="dropdown-item" href="/student/courses">Khóa học
+                    của tôi</a></li>
+                <li><a class="dropdown-item" href="/student/watchlist">Danh sách
+                    yêu thích</a></li>
+              {{/if}}
+              {{#if (eq user.role "instructor")}}
+                <li><a class="dropdown-item" href="/instructor/courses">Quản lý
+                    khóa học</a></li>
+                <li><a
+                    class="dropdown-item"
+                    href="/instructor/courses/create"
+                  >Tạo khóa học</a></li>
+              {{/if}}
+              {{#if (eq user.role "admin")}}
+                <li><a class="dropdown-item" href="/admin">Quản trị</a></li>
+              {{/if}}
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <form action="/auth/logout" method="POST" class="d-inline">
+                  <button type="submit" class="dropdown-item">Đăng xuất</button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        {{else}}
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/login">Đăng nhập</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/register">Đăng ký</a>
+          </li>
+        {{/if}}
+      </ul>
+    </div>
+  </div>
+</nav>

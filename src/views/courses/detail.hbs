@@ -1,0 +1,294 @@
+<div class="container my-5">
+  <div class="row">
+    <!-- Main Content -->
+    <div class="col-lg-8">
+      <!-- Course Header -->
+      <div class="card mb-4">
+        <img src="{{course.thumbnail}}" class="card-img-top" alt="{{course.title}}" style="height: 400px; object-fit: cover;">
+        <div class="card-body">
+          <h1 class="card-title">{{course.title}}</h1>
+          <p class="card-text text-muted">{{course.category.name}}</p>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-star text-warning me-2"></i>
+                <span class="fw-bold">{{course.averageRating}}</span>
+                <span class="text-muted ms-2">({{course.totalRatings}} đánh giá)</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-users text-primary me-2"></i>
+                <span>{{course.enrollmentCount}} học viên</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-eye text-info me-2"></i>
+                <span>{{course.viewCount}} lượt xem</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-clock text-success me-2"></i>
+                <span>{{course.duration}} phút</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-globe text-warning me-2"></i>
+                <span>{{course.language}}</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-signal text-danger me-2"></i>
+                <span class="text-capitalize">{{course.level}}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price and Action Buttons -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              {{#if course.discountPrice}}
+                <span class="text-decoration-line-through text-muted fs-5">{{formatPrice course.price}}</span>
+                <span class="fw-bold text-danger fs-4 ms-2">{{formatPrice course.discountPrice}}</span>
+              {{else}}
+                <span class="fw-bold text-primary fs-4">{{formatPrice course.price}}</span>
+              {{/if}}
+            </div>
+            <div>
+              {{#if user}}
+                {{#if isEnrolled}}
+                  <a href="/student/courses/{{course.id}}" class="btn btn-success">
+                    <i class="fas fa-play me-1"></i>Tiếp tục học
+                  </a>
+                {{else}}
+                  <form action="/courses/{{course.id}}/enroll" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-shopping-cart me-1"></i>Đăng ký học
+                    </button>
+                  </form>
+                {{/if}}
+                <button type="button" class="btn btn-outline-danger ms-2" onclick="toggleWatchlist({{course.id}}, {{isInWatchlist}})">
+                  <i class="fas fa-heart {{#if isInWatchlist}}text-danger{{else}}text-muted{{/if}}"></i>
+                </button>
+              {{else}}
+                <a href="/auth/login" class="btn btn-primary">
+                  <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập để học
+                </a>
+              {{/if}}
+            </div>
+          </div>
+
+          <!-- Course Description -->
+          <div class="mb-4">
+            <h4>Mô tả khóa học</h4>
+            <div class="course-description">
+              {{{course.description}}}
+            </div>
+          </div>
+
+          <!-- Course Curriculum -->
+          {{#if course.chapters.length}}
+          <div class="mb-4">
+            <h4>Nội dung khóa học</h4>
+            <div class="accordion" id="courseCurriculum">
+              {{#each course.chapters}}
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="heading{{id}}">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{id}}">
+                    <strong>{{title}}</strong>
+                    <span class="badge bg-secondary ms-2">{{lessons.length}} bài học</span>
+                  </button>
+                </h2>
+                <div id="collapse{{id}}" class="accordion-collapse collapse" data-bs-parent="#courseCurriculum">
+                  <div class="accordion-body">
+                    {{#each lessons}}
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                      <div class="d-flex align-items-center">
+                        <i class="fas fa-play-circle text-primary me-2"></i>
+                        <span>{{title}}</span>
+                        {{#if isPreview}}
+                          <span class="badge bg-info ms-2">Xem trước</span>
+                        {{/if}}
+                      </div>
+                      <span class="text-muted">{{videoDuration}} phút</span>
+                    </div>
+                    {{/each}}
+                  </div>
+                </div>
+              </div>
+              {{/each}}
+            </div>
+          </div>
+          {{/if}}
+
+          <!-- Reviews Section -->
+          <div class="mb-4">
+            <h4>Đánh giá từ học viên</h4>
+            {{#if course.reviews.length}}
+              {{#each course.reviews}}
+              <div class="card mb-3">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center">
+                      <img src="{{student.avatar}}" class="rounded-circle me-2" width="40" height="40" alt="{{student.firstName}}">
+                      <div>
+                        <strong>{{student.firstName}} {{student.lastName}}</strong>
+                        <div class="rating">
+                          {{#times rating}}
+                            <i class="fas fa-star text-warning"></i>
+                          {{/times}}
+                        </div>
+                      </div>
+                    </div>
+                    <small class="text-muted">{{formatDate createdAt}}</small>
+                  </div>
+                  {{#if comment}}
+                    <p class="mb-0">{{comment}}</p>
+                  {{/if}}
+                </div>
+              </div>
+              {{/each}}
+            {{else}}
+              <p class="text-muted">Chưa có đánh giá nào</p>
+            {{/if}}
+
+            <!-- Add Review Form -->
+            {{#if user}}
+              {{#if isEnrolled}}
+                <div class="card">
+                  <div class="card-header">
+                    <h5>Đánh giá khóa học</h5>
+                  </div>
+                  <div class="card-body">
+                    <form action="/courses/{{course.id}}/review" method="POST">
+                      <div class="mb-3">
+                        <label class="form-label">Đánh giá</label>
+                        <div class="rating-input">
+                          <input type="radio" name="rating" value="5" id="star5">
+                          <label for="star5"><i class="fas fa-star"></i></label>
+                          <input type="radio" name="rating" value="4" id="star4">
+                          <label for="star4"><i class="fas fa-star"></i></label>
+                          <input type="radio" name="rating" value="3" id="star3">
+                          <label for="star3"><i class="fas fa-star"></i></label>
+                          <input type="radio" name="rating" value="2" id="star2">
+                          <label for="star2"><i class="fas fa-star"></i></label>
+                          <input type="radio" name="rating" value="1" id="star1">
+                          <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label for="comment" class="form-label">Nhận xét</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="3"></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary">Gửi đánh giá</button>
+                    </form>
+                  </div>
+                </div>
+              {{/if}}
+            {{/if}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <!-- Instructor Info -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5>Thông tin giảng viên</h5>
+        </div>
+        <div class="card-body text-center">
+          <img src="{{course.instructor.avatar}}" class="rounded-circle mb-3" width="100" height="100" alt="{{course.instructor.firstName}}">
+          <h5>{{course.instructor.firstName}} {{course.instructor.lastName}}</h5>
+          {{#if course.instructor.bio}}
+            <p class="text-muted">{{course.instructor.bio}}</p>
+          {{/if}}
+        </div>
+      </div>
+
+      <!-- Related Courses -->
+      {{#if relatedCourses.length}}
+      <div class="card">
+        <div class="card-header">
+          <h5>Khóa học liên quan</h5>
+        </div>
+        <div class="card-body">
+          {{#each relatedCourses}}
+          <div class="d-flex mb-3">
+            <img src="{{thumbnail}}" class="rounded me-3" width="80" height="60" style="object-fit: cover;" alt="{{title}}">
+            <div class="flex-grow-1">
+              <h6 class="mb-1">
+                <a href="/courses/{{id}}" class="text-decoration-none">{{title}}</a>
+              </h6>
+              <div class="rating small">
+                <i class="fas fa-star text-warning"></i>
+                <span class="ms-1">{{averageRating}}</span>
+                <span class="text-muted">({{totalRatings}})</span>
+              </div>
+              <div class="text-primary fw-bold">{{formatPrice price}}</div>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+</div>
+
+<style>
+.course-description {
+  line-height: 1.6;
+}
+
+.rating-input {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.rating-input input {
+  display: none;
+}
+
+.rating-input label {
+  font-size: 1.5rem;
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.rating-input label:hover,
+.rating-input label:hover ~ label,
+.rating-input input:checked ~ label {
+  color: #ffc107;
+}
+
+.rating-input input:checked ~ label {
+  color: #ffc107;
+}
+</style>
+
+<script>
+function toggleWatchlist(courseId, isInWatchlist) {
+  const url = isInWatchlist ? `/courses/${courseId}/watchlist` : `/courses/${courseId}/watchlist`;
+  const method = isInWatchlist ? 'DELETE' : 'POST';
+  
+  fetch(url, {
+    method: method,
+    headers: {
+      'Content-Type': 'application/json',
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      location.reload();
+    } else {
+      alert(data.message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Có lỗi xảy ra');
+  });
+}
+</script>

@@ -1,0 +1,68 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: online_academy_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: online_academy
+      MYSQL_USER: academy_user
+      MYSQL_PASSWORD: academy_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - academy_network
+
+  app:
+    build: .
+    container_name: online_academy_app
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: online_academy
+      DB_USER: academy_user
+      DB_PASSWORD: academy_password
+      APP_PORT: 3000
+      SESSION_SECRET: online-academy-secret-key-2024
+      SEED_DATABASE: "true"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+    networks:
+      - academy_network
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./server.js:/app/server.js
+      - ./package.json:/app/package.json
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: online_academy_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: rootpassword
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - academy_network
+
+volumes:
+  mysql_data:
+
+networks:
+  academy_network:
+    driver: bridge
